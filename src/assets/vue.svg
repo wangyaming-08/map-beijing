@@ -1,0 +1,18 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <filter id="terrainNoise">
+            <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="6" seed="2" result="noise" />
+            <feDiffuseLighting in="noise" lighting-color="#ffffff" surfaceScale="40">
+                <feDistantLight azimuth="45" elevation="60" />
+            </feDiffuseLighting>
+        </filter>
+        <linearGradient id="colorGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" style="stop-color:#1a3d20" />
+            <stop offset="50%" style="stop-color:#4a5d23" />
+            <stop offset="100%" style="stop-color:#5c4033" />
+        </linearGradient>
+    </defs>
+    <rect width="1024" height="1024" fill="url(#colorGrad)" />
+    <rect width="1024" height="1024" filter="url(#terrainNoise)" style="mix-blend-mode: multiply;" opacity="0.6" />
+    <rect width="1024" height="1024" fill="rgba(0,0,0,0.2)" />
+</svg>

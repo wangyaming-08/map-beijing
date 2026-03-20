@@ -1,0 +1,45 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <!-- 蓝色系分形噪点纹理（匹配原图颗粒感） -->
+        <filter id="blueTerrainNoise">
+            <feTurbulence type="fractalNoise" baseFrequency="0.015" numOctaves="8" seed="5" result="noise" />
+            <!-- 调整光照模拟原图蓝色渐变光影 -->
+            <feDiffuseLighting in="noise" lighting-color="#ffffff" surfaceScale="30">
+                <feDistantLight azimuth="60" elevation="45" />
+            </feDiffuseLighting>
+            <!-- 颜色映射为蓝色系 -->
+            <feColorMatrix in="diffuseLighting" type="matrix" values="
+                0 0 1.2 0 0 
+                0 0 1.5 0 0 
+                0 0 1.8 0 0 
+                0 0 0 1 0" result="blueNoise" />
+        </filter>
+
+        <!-- 原图风格的蓝色渐变（浅蓝到深海蓝） -->
+        <linearGradient id="blueGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#4a90e2" />    <!-- 浅蓝（匹配原图高光区） -->
+            <stop offset="50%" stop-color="#165dff" />   <!-- 主蓝色（原图主体） -->
+            <stop offset="100%" stop-color="#003399" />  <!-- 深海蓝（原图阴影区） -->
+        </linearGradient>
+
+        <!-- 叠加一层细颗粒纹理（模拟原图的点阵效果） -->
+        <filter id="dotTexture">
+            <feTurbulence type="turbulence" baseFrequency="0.8" numOctaves="2" seed="8" result="dots" />
+            <feDisplacementMap in="SourceGraphic" in2="dots" scale="3" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+    </defs>
+
+    <!-- 底层蓝色渐变背景 -->
+    <rect width="1024" height="1024" fill="url(#blueGrad)" />
+    
+    <!-- 蓝色噪点纹理叠加（混合模式匹配原图） -->
+    <rect width="1024" height="1024" filter="url(#blueTerrainNoise)" 
+          style="mix-blend-mode: overlay;" opacity="0.7" />
+    
+    <!-- 细颗粒点阵纹理（模拟原图的蓝色斑点） -->
+    <rect width="1024" height="1024" filter="url(#dotTexture)" 
+          fill="rgba(255,255,255,0.1)" style="mix-blend-mode: soft-light;" />
+    
+    <!-- 整体暗度调整（匹配原图的深邃感） -->
+    <rect width="1024" height="1024" fill="rgba(0,10,40,0.2)" />
+</svg>
